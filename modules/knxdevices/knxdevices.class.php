@@ -11,6 +11,31 @@
 */
 //
 //
+if (!function_exists('knxdevices_text')) {
+  function knxdevices_text($key, $default = '')
+  {
+    static $loaded = false;
+    $requestedKey = $key;
+    if (!$loaded) {
+      $loaded = true;
+      if (defined('ROOT')) {
+        $lang = defined('SETTINGS_SITE_LANGUAGE') ? strtolower((string)SETTINGS_SITE_LANGUAGE) : '';
+        if ($lang == 'ua') {
+          $lang = 'uk';
+        }
+        $prefix = ROOT . 'languages/knxdevices_';
+        if ($lang != '' && file_exists($prefix . $lang . '.php')) {
+          include_once($prefix . $lang . '.php');
+        }
+        if (file_exists($prefix . 'default.php')) {
+          include_once($prefix . 'default.php');
+        }
+      }
+    }
+    $name = 'LANG_' . $requestedKey;
+    return defined($name) ? constant($name) : $default;
+  }
+}
 class knxdevices extends module {
 /**
 * knxdevices
@@ -24,6 +49,14 @@ function knxdevices() {
   $this->title="KNX";
   $this->module_category="<#LANG_SECTION_DEVICES#>";
   $this->checkInstalled();
+}
+/**
+* Localized module text with English fallback.
+*
+* @access public
+*/
+function t($key, $default = '') {
+  return knxdevices_text($key, $default);
 }
 /**
 * saveParams
@@ -271,7 +304,7 @@ function propertySetHandle($object, $property, $value) {
   }
 
   if (!$this->connection) {
-   echo "Connecting";
+   echo $this->t('KNX_LOG_CONNECTING', 'Connecting');
    $this->connect(0);
   }
 
@@ -391,7 +424,7 @@ function propertySetHandle($object, $property, $value) {
   global $knxCache;
 
   if (time()-$knxCacheUpdated>60) {
-   echo "Cache refresh\n";
+   echo $this->t('KNX_LOG_CACHE_REFRESH', 'Cache refresh') . "\n";
    $knxCache=array();
    $properties=SQLSelect("SELECT ID, ADDRESS FROM knxproperties");
    $total=count($properties);
@@ -401,7 +434,7 @@ function propertySetHandle($object, $property, $value) {
    $knxCacheUpdated=time();
   }
 
-  echo "Updated: (".$addr.")\n";
+  echo sprintf($this->t('KNX_LOG_UPDATED', 'Updated: (%s)'), $addr) . "\n";
 
   if ($knxCache[$addr]) {
    $this->getProperty($knxCache[$addr]);

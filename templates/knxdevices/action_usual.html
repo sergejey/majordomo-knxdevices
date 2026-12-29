@@ -4,10 +4,10 @@
 <!-- source select -->
 <ul class="nav nav-tabs">
   <li[#if DATA_SOURCE!="knxdevices" && DATA_SOURCE!=""#] [#else#] class="active"[#endif#]>
-   <a href="?data_source=knxdevices">Knx Devices</a>
+   <a href="?data_source=knxdevices"><#LANG_KNX_TAB_DEVICES#></a>
   </li>
   <li[#if DATA_SOURCE!="knxproperties"#] [#else#] class="active"[#endif#]>
-   <a href="?data_source=knxproperties">Knx Properties</a>
+   <a href="?data_source=knxproperties"><#LANG_KNX_TAB_PROPERTIES#></a>
   </li>
 </ul>
 <!-- / source select -->
