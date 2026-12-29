@@ -37,10 +37,10 @@
  <div class="col-lg-4">
  [#if ID=""#]
  <select name="type" class="form-control">
-  <option value="custom"[#if TYPE="custom"#] selected[#endif#]>Custom device
-  <option value="switch"[#if TYPE="switch"#] selected[#endif#]>Switch
-  <option value="dimmer"[#if TYPE="dimmer"#] selected[#endif#]>Light Dimmer
-  <option value="temp"[#if TYPE="temp"#] selected[#endif#]>Temperature sensor
+  <option value="custom"[#if TYPE="custom"#] selected[#endif#]><#LANG_KNX_CUSTOM_DEVICE#>
+  <option value="switch"[#if TYPE="switch"#] selected[#endif#]><#LANG_KNX_SWITCH#>
+  <option value="dimmer"[#if TYPE="dimmer"#] selected[#endif#]><#LANG_KNX_LIGHT_DIMMER#>
+  <option value="temp"[#if TYPE="temp"#] selected[#endif#]><#LANG_KNX_TEMPERATURE_SENSOR#>
  </select>
  [#else ID#]
  [#TYPE#]
@@ -58,13 +58,13 @@
  <div class="col-lg-4">
   <table width="100%" border="0" class="table">
    <tr>
-    <td>Address (X/X/X)</td>
+    <td><#LANG_KNX_ADDRESS#> (X/X/X)</td>
     <td><#LANG_TITLE#></td>
-    <td>Data type</td>
-    <td>Value</td>
-    <td>Read</td>
-    <td>Write</td>
-    <td colspan="3">Linked object/property/method</td>
+    <td><#LANG_KNX_DATA_TYPE#></td>
+    <td><#LANG_VALUE#></td>
+    <td><#LANG_KNX_READ#></td>
+    <td><#LANG_KNX_WRITE#></td>
+    <td colspan="3"><#LANG_KNX_LINKED#></td>
    </tr>
    [#begin PROPERTIES#]
    <tr>
@@ -113,13 +113,13 @@
      [#module name="linkedobject" object_field="linked_object<#PROPERTIES.ID#>" property_field="linked_property<#PROPERTIES.ID#>" method_field="linked_method<#PROPERTIES.ID#>" width="200"#]
     </td>
 
-    <td valign="top"><a href="?view_mode=<#VIEW_MODE#>&id=<#ID#>&delete_property=[#ID#]" onClick="return confirm('Are you sure?')">X</a></td>
+    <td valign="top"><a href="?view_mode=<#VIEW_MODE#>&id=<#ID#>&delete_property=[#ID#]" onClick="return confirm('<#LANG_ARE_YOU_SURE#>')">X</a></td>
    </tr>
 
    [#end PROPERTIES#]
   </table>
 
-  <#LANG_ADD#>: <input type="text" name="new_address"> (address X/X/X)
+  <#LANG_ADD#>: <input type="text" name="new_address"> (<#LANG_KNX_ADDRESS#> X/X/X)
 
  </div>
 </div>

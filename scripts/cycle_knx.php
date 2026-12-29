@@ -23,7 +23,7 @@ $knx->getConfig();
 
 if (!$knx->config['API_ENABLE'])
 {
-   echo "KNX/EIB API is turned off";
+   echo $knx->t('KNX_LOG_API_OFF', 'KNX/EIB API is turned off');
    exit; // no API URL set
 }
 
@@ -38,7 +38,7 @@ for ($i = 0; $i < 3; $i++)
    }
    else
    {
-      echo "Cannot connect to EIB/KNX API\n";
+      echo $knx->t('KNX_LOG_CONNECT_FAIL', 'Cannot connect to EIB/KNX API') . "\n";
       sleep(3);
    }
 }
@@ -50,7 +50,7 @@ if ($connected)
 
    if (!$knx_data->config['API_ENABLE'])
    {
-      echo "KNX/EIB API is turned off";
+      echo $knx->t('KNX_LOG_API_OFF', 'KNX/EIB API is turned off');
       exit; // no API URL set
    }
 
@@ -65,7 +65,7 @@ if ($connected)
       }
       else
       {
-         echo "Cannot connect to EIB/KNX API\n";
+         echo $knx->t('KNX_LOG_CONNECT_FAIL', 'Cannot connect to EIB/KNX API') . "\n";
          sleep(3);
       }
    }
@@ -76,14 +76,14 @@ if (!$connected)
    exit;
 }
 
-echo date("H:i:s") . " running " . basename(__FILE__) . "\n";
+echo date("H:i:s") . ' ' . sprintf($knx->t('KNX_LOG_RUNNING', 'running %s'), basename(__FILE__)) . "\n";
 
 $buf = new EIBBuffer;
 $status = $knx->connection->EIBOpenVBusmonitorText();
 
 if ($status < 0)
 {
-   echo "Cannot start monitoring";
+   echo $knx->t('KNX_LOG_MONITOR_FAIL', 'Cannot start monitoring');
    $knx->disconnect();
    $db->Disconnect();
    exit;
@@ -138,7 +138,7 @@ while (1)
    {
       $errors_total++;
       
-      echo "Error: " . $knx->connection->GetLastError();
+      echo sprintf($knx->t('KNX_LOG_ERROR', 'Error: %s'), $knx->connection->GetLastError());
       
       sleep(10);
       
@@ -160,4 +160,4 @@ while (1)
    // sleep(1);
 }
 
-DebMes("Unexpected close of cycle: " . basename(__FILE__));
+DebMes(sprintf($knx->t('KNX_LOG_UNEXPECTED_CLOSE', 'Unexpected close of cycle: %s'), basename(__FILE__)));
